@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Solicitudes</title>
+  <link rel="stylesheet" href="/css/admin.css" />
+  <link rel="icon" type="image/png" href="/img/icon.png" />
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div>
+      <h1>Solicitudes de presupuesto</h1>
+      <p id="adminEmailLabel"></p>
+    </div>
+    <button id="logoutBtn" class="admin-btn admin-btn-secondary">Cerrar sesión</button>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-table-card">
+      <div class="admin-table-header">
+        <h2>Listado</h2>
+        <button id="refreshBtn" class="admin-btn">Actualizar</button>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Fecha</th>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Teléfono</th>
+              <th>Destino</th>
+              <th>Vehículo</th>
+              <th>Budget</th>
+              <th>Notas</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="quotesTbody"></tbody>
+        </table>
+      </div>
+      <p id="emptyState" class="admin-muted" hidden>No hay solicitudes todavía.</p>
+    </section>
+  </main>
+
+  <dialog id="emailDialog" class="admin-dialog">
+    <form method="dialog" id="emailForm" class="admin-email-form">
+      <h3 id="dialogTitle">Enviar correo</h3>
+      <p id="dialogHint" class="admin-muted"></p>
+
+      <label for="emailSubject">Asunto</label>
+      <input id="emailSubject" name="subject" type="text" required />
+
+      <label for="emailBody">Mensaje</label>
+      <textarea id="emailBody" name="body" required rows="8"></textarea>
+      <p class="admin-muted">Puedes usar: {{name}}, {{email}}, {{brandModel}}, {{budget}}, {{destinationCountry}}</p>
+
+      <div class="admin-dialog-actions">
+        <button type="button" id="cancelEmailBtn" class="admin-btn admin-btn-secondary">Cancelar</button>
+        <button type="submit" class="admin-btn">Enviar correo</button>
+      </div>
+      <p id="emailStatus" class="admin-status" hidden></p>
+    </form>
+  </dialog>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
